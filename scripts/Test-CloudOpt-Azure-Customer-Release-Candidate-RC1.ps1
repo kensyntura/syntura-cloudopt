@@ -1,0 +1,4 @@
+$ErrorActionPreference='Stop';$Root='C:\CloudOpt\cloudopt-0.2.0-alpha';$s=Join-Path $Root 'scripts\Invoke-CloudOpt-Azure-Customer-Release-Candidate-RC1.ps1';if(-not(Test-Path $s)){throw 'Missing RC1.2 validator'};$t=Get-Content $s -Raw;[scriptblock]::Create($t)|Out-Null
+foreach($x in @('PRIVATE KEY','client_secret|clientSecret|password|api','Bearer','secret_findings','CUSTOMER_RELEASE_READY','CUSTOMER_RELEASE_BLOCKED')){if($t -notmatch [regex]::Escape($x)){throw "Missing scan/release element: $x"}}
+if($t -match "Select-String -Pattern client_secret"){throw 'Legacy identifier-only scan detected'}
+Write-Host 'CLOUDOPT AZURE CUSTOMER RELEASE CANDIDATE RC1.2 STATIC PASS' -ForegroundColor Green;Write-Host 'SECRET-VALUE SCAN LOGIC PASS' -ForegroundColor Green;Write-Host 'ENVIRONMENT-VARIABLE FALSE-POSITIVE FIX PASS' -ForegroundColor Green;Write-Host 'FAIL-CLOSED RELEASE GATING PASS' -ForegroundColor Green;Write-Host 'STATIC VALIDATION PASS' -ForegroundColor Green

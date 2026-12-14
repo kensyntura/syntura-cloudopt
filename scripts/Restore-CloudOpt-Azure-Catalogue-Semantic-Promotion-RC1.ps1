@@ -1,0 +1,2 @@
+param([Parameter(Mandatory=$true)][string]$BackupPath)
+$ErrorActionPreference='Stop';$Root='C:\CloudOpt\cloudopt-0.2.0-alpha';$src=Join-Path $BackupPath 'engine.py';if(-not(Test-Path $src)){throw "Backup engine not found: $src"};Copy-Item $src (Join-Path $Root 'backend\app\azure_production_evidence\engine.py') -Force;Write-Host 'RC1 engine rollback restored. Restart backend.' -ForegroundColor Yellow

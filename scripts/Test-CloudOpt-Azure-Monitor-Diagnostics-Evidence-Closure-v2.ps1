@@ -1,0 +1,5 @@
+$ErrorActionPreference='Stop';$Root='C:\CloudOpt\cloudopt-0.2.0-alpha';$Py=Join-Path $Root 'backend\.venv\Scripts\python.exe';$Engine=Join-Path $Root 'backend\app\azure_production_evidence\engine.py';$Evidence=Join-Path $Root 'backend\data\azure_monitor_diagnostics\latest.json'
+foreach($p in @($Engine,$Evidence)){if(-not(Test-Path $p)){throw "Missing: $p"}};& $Py -m py_compile $Engine;if($LASTEXITCODE -ne 0){throw 'Python compile failed'};$e=Get-Content $Engine -Raw
+foreach($m in @('Monitor Diagnostics Closure v2','MONDIAG_V2','DIAGNOSTIC_SCOPE_EVIDENCE_INCOMPLETE','DIAGNOSTIC_SETTINGS_NOT_CONFIGURED','DIAGNOSTIC_COVERAGE_EVALUATED')){if($e -notmatch [regex]::Escape($m)){throw "Missing engine marker: $m"}}
+$j=Get-Content $Evidence -Raw|ConvertFrom-Json;if($null -eq $j.monitor -or $null -eq $j.diagnostics){throw 'Monitor/diagnostics evidence sections missing'}
+Write-Host 'CLOUDOPT AZURE MONITOR + DIAGNOSTICS EVIDENCE CLOSURE V2 STATIC PASS' -ForegroundColor Green;Write-Host 'STATIC VALIDATION PASS' -ForegroundColor Green

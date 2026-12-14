@@ -1,0 +1,1117 @@
+/* =========================================================
+   Syntura CloudOpt
+   Microsoft 365 Assurance Orchestration
+   CloudOpt 0.4.0
+   ========================================================= */
+
+.m365-orchestration {
+  --m365-navy: #0b2345;
+  --m365-navy-2: #123765;
+  --m365-blue: #2f6fed;
+  --m365-blue-hover: #245dd0;
+  --m365-blue-soft: #eef4ff;
+
+  --m365-green: #15803d;
+  --m365-green-soft: #ecfdf3;
+
+  --m365-amber: #a16207;
+  --m365-amber-soft: #fff8e7;
+
+  --m365-red: #b42318;
+  --m365-red-soft: #fff1f0;
+
+  --m365-gray-900: #172033;
+  --m365-gray-800: #27364b;
+  --m365-gray-700: #42526b;
+  --m365-gray-600: #667085;
+  --m365-gray-500: #7b8798;
+  --m365-gray-400: #98a2b3;
+  --m365-gray-300: #d0d5dd;
+  --m365-gray-200: #e4e9f0;
+  --m365-gray-100: #f3f6fa;
+  --m365-gray-50: #f8fafc;
+
+  --m365-white: #ffffff;
+
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-sizing: border-box;
+  color: var(--m365-gray-900);
+  padding-bottom: 34px;
+}
+
+.m365-orchestration *,
+.m365-orchestration *::before,
+.m365-orchestration *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.m365-hero {
+  position: relative;
+  overflow: hidden;
+
+  min-height: 185px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+
+  padding: 30px 34px;
+
+  color: var(--m365-white);
+
+  background:
+    radial-gradient(
+      circle at 84% 20%,
+      rgba(87, 147, 255, 0.33),
+      transparent 28%
+    ),
+    linear-gradient(
+      128deg,
+      #071a36 0%,
+      #0c2b57 56%,
+      #174f95 100%
+    );
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 10px 30px rgba(13, 40, 75, 0.14);
+}
+
+.m365-hero::after {
+  content: "";
+  position: absolute;
+
+  width: 280px;
+  height: 280px;
+
+  right: -105px;
+  top: -125px;
+
+  border-radius: 50%;
+
+  border:
+    1px solid rgba(255, 255, 255, 0.13);
+}
+
+.m365-hero > div:first-child {
+  position: relative;
+  z-index: 2;
+}
+
+.m365-eyebrow {
+  display: block;
+
+  margin-bottom: 10px;
+
+  color: #a9c9ff;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.13em;
+}
+
+.m365-hero h1 {
+  margin: 0;
+
+  color: var(--m365-white);
+
+  font-size: clamp(26px, 3vw, 40px);
+  line-height: 1.05;
+
+  font-weight: 800;
+
+  letter-spacing: -0.035em;
+}
+
+.m365-hero p {
+  margin: 15px 0 0;
+
+  color: rgba(255, 255, 255, 0.82);
+
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* =========================================================
+   HERO STATE
+   ========================================================= */
+
+.m365-state {
+  position: relative;
+  z-index: 2;
+
+  min-width: 220px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex-wrap: wrap;
+
+  padding: 14px 18px;
+
+  border:
+    1px solid rgba(255, 255, 255, 0.17);
+
+  border-radius: 12px;
+
+  background:
+    rgba(255, 255, 255, 0.09);
+
+  backdrop-filter: blur(7px);
+
+  text-align: center;
+}
+
+.m365-state strong {
+  color: var(--m365-white);
+
+  font-size: 12px;
+  font-weight: 800;
+
+  letter-spacing: 0.07em;
+}
+
+.m365-state span {
+  width: 100%;
+
+  color:
+    rgba(255, 255, 255, 0.72);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 0.05em;
+}
+
+.m365-state.ok {
+  background:
+    rgba(34, 197, 94, 0.13);
+
+  border-color:
+    rgba(134, 239, 172, 0.38);
+}
+
+.m365-state.working {
+  background:
+    rgba(59, 130, 246, 0.17);
+
+  border-color:
+    rgba(147, 197, 253, 0.40);
+}
+
+.m365-state.bad {
+  background:
+    rgba(239, 68, 68, 0.15);
+
+  border-color:
+    rgba(252, 165, 165, 0.40);
+}
+
+/* =========================================================
+   GENERIC SECTION CARDS
+   ========================================================= */
+
+.m365-connection-card,
+.m365-assessment-card,
+.m365-results {
+  width: 100%;
+
+  padding: 25px;
+
+  background: var(--m365-white);
+
+  border:
+    1px solid var(--m365-gray-200);
+
+  border-radius: 16px;
+
+  box-shadow:
+    0 4px 15px rgba(16, 39, 73, 0.05);
+}
+
+.m365-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 22px;
+
+  margin-bottom: 22px;
+}
+
+.m365-section-head h2 {
+  margin: 0 0 6px;
+
+  color: var(--m365-navy);
+
+  font-size: 20px;
+  line-height: 1.25;
+
+  font-weight: 800;
+
+  letter-spacing: -0.02em;
+}
+
+.m365-section-head p {
+  margin: 0;
+
+  color: var(--m365-gray-600);
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.m365-section-head p strong {
+  color: var(--m365-gray-900);
+
+  font-weight: 800;
+}
+
+.m365-message {
+  margin-top: 7px !important;
+
+  color: var(--m365-gray-700) !important;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.m365-actions {
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+}
+
+.m365-actions button,
+.m365-alert button {
+  min-height: 41px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 9px 15px;
+
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 750;
+
+  cursor: pointer;
+
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.m365-actions button:hover:not(:disabled),
+.m365-alert button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.m365-actions button.primary {
+  color: var(--m365-white);
+
+  border: 1px solid var(--m365-blue);
+
+  background: var(--m365-blue);
+
+  box-shadow:
+    0 5px 12px rgba(47, 111, 237, 0.17);
+}
+
+.m365-actions button.primary:hover:not(:disabled) {
+  background: var(--m365-blue-hover);
+
+  border-color: var(--m365-blue-hover);
+}
+
+.m365-actions button.secondary {
+  color: var(--m365-navy);
+
+  border:
+    1px solid var(--m365-gray-300);
+
+  background: var(--m365-white);
+}
+
+.m365-actions button.secondary:hover:not(:disabled) {
+  color: var(--m365-blue);
+
+  border-color: #a9c5fa;
+
+  background: var(--m365-blue-soft);
+}
+
+.m365-actions button:disabled,
+.m365-alert button:disabled {
+  opacity: 0.50;
+
+  cursor: not-allowed;
+
+  transform: none;
+
+  box-shadow: none;
+}
+
+/* =========================================================
+   CONNECTION / WORKLOAD GRID
+   ========================================================= */
+
+.m365-workloads {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+.m365-workload {
+  position: relative;
+
+  min-height: 104px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  padding: 15px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #fbfcfe 100%
+    );
+
+  border:
+    1px solid var(--m365-gray-200);
+
+  border-radius: 12px;
+
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.m365-workload:hover {
+  border-color: #c5d7f4;
+
+  box-shadow:
+    0 7px 16px rgba(20, 50, 90, 0.07);
+
+  transform: translateY(-1px);
+}
+
+.m365-workload > div:first-child {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 10px;
+}
+
+.m365-workload > div:first-child span {
+  color: var(--m365-gray-900);
+
+  font-size: 13px;
+  line-height: 1.35;
+
+  font-weight: 750;
+}
+
+.m365-workload > div:first-child small {
+  color: var(--m365-gray-600);
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.m365-workload > strong {
+  width: max-content;
+
+  display: inline-flex;
+  align-items: center;
+
+  gap: 5px;
+
+  margin-top: auto;
+
+  padding: 5px 8px;
+
+  border-radius: 999px;
+
+  font-size: 10px;
+  font-weight: 850;
+
+  letter-spacing: 0.045em;
+
+  text-transform: uppercase;
+}
+
+.m365-workload > strong.ok {
+  color: var(--m365-green);
+
+  background: var(--m365-green-soft);
+}
+
+.m365-workload > strong.working {
+  color: var(--m365-blue);
+
+  background: var(--m365-blue-soft);
+}
+
+.m365-workload > strong.bad {
+  color: var(--m365-red);
+
+  background: var(--m365-red-soft);
+}
+
+.m365-workload > strong.neutral {
+  color: var(--m365-gray-700);
+
+  background: var(--m365-gray-100);
+}
+
+/* =========================================================
+   WORKLOAD MINI PROGRESS
+   ========================================================= */
+
+.m365-mini-progress {
+  width: 100%;
+  height: 5px;
+
+  overflow: hidden;
+
+  border-radius: 99px;
+
+  background: #e8edf5;
+}
+
+.m365-mini-progress i {
+  display: block;
+
+  height: 100%;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      90deg,
+      #2f6fed 0%,
+      #5b8ff2 100%
+    );
+
+  transition: width 500ms ease;
+}
+
+.m365-workload-message {
+  display: block;
+
+  color: var(--m365-gray-600);
+
+  font-size: 10px;
+  line-height: 1.35;
+
+  word-break: break-word;
+}
+
+/* =========================================================
+   API ALERT
+   ========================================================= */
+
+.m365-alert {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 13px;
+
+  padding: 16px 18px;
+
+  color: #81231c;
+
+  background: var(--m365-red-soft);
+
+  border: 1px solid #f5c6c2;
+
+  border-radius: 12px;
+}
+
+.m365-alert > svg {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+
+  color: var(--m365-red);
+}
+
+.m365-alert > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.m365-alert strong {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: var(--m365-red);
+
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.m365-alert p {
+  margin: 0 0 4px;
+
+  color: #81231c;
+
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.m365-alert small {
+  display: block;
+
+  color: #98554f;
+
+  font-family:
+    Consolas,
+    "SFMono-Regular",
+    monospace;
+
+  font-size: 10px;
+
+  word-break: break-all;
+}
+
+.m365-alert button {
+  flex-shrink: 0;
+
+  color: var(--m365-red);
+
+  border: 1px solid #e9aaa5;
+
+  background: var(--m365-white);
+}
+
+/* =========================================================
+   ASSESSMENT STATUS
+   ========================================================= */
+
+.m365-job-status,
+.m365-publication {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 6px 10px;
+
+  border-radius: 999px;
+
+  font-size: 10px;
+  font-weight: 850;
+
+  letter-spacing: 0.055em;
+
+  text-transform: uppercase;
+}
+
+.m365-job-status.ok,
+.m365-publication.ok {
+  color: var(--m365-green);
+
+  background: var(--m365-green-soft);
+
+  border: 1px solid #bbebca;
+}
+
+.m365-job-status.working,
+.m365-publication.working {
+  color: var(--m365-blue);
+
+  background: var(--m365-blue-soft);
+
+  border: 1px solid #c9dcff;
+}
+
+.m365-job-status.bad,
+.m365-publication.bad {
+  color: var(--m365-red);
+
+  background: var(--m365-red-soft);
+
+  border: 1px solid #fac7c4;
+}
+
+.m365-job-status.neutral,
+.m365-publication.neutral {
+  color: var(--m365-gray-700);
+
+  background: var(--m365-gray-100);
+
+  border: 1px solid var(--m365-gray-200);
+}
+
+/* =========================================================
+   MAIN ASSESSMENT PROGRESS
+   ========================================================= */
+
+.m365-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 18px;
+
+  margin-bottom: 9px;
+}
+
+.m365-progress-header strong {
+  color: var(--m365-navy);
+
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.m365-progress-header span {
+  max-width: 65%;
+
+  color: var(--m365-gray-600);
+
+  font-size: 11px;
+  line-height: 1.4;
+
+  text-align: right;
+}
+
+.m365-progress {
+  width: 100%;
+  height: 10px;
+
+  overflow: hidden;
+
+  margin-bottom: 22px;
+
+  background: #e8edf5;
+
+  border-radius: 99px;
+}
+
+.m365-progress i {
+  display: block;
+
+  height: 100%;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      90deg,
+      #235dd8 0%,
+      #3d7bf1 55%,
+      #69a0ff 100%
+    );
+
+  box-shadow:
+    0 0 15px rgba(47, 111, 237, 0.28);
+
+  transition: width 550ms ease;
+}
+
+/* =========================================================
+   ASSESSMENT RUNTIME
+   ========================================================= */
+
+.m365-runtime {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+.m365-runtime > div {
+  min-height: 77px;
+
+  display: grid;
+
+  grid-template-columns: auto 1fr;
+
+  grid-template-areas:
+    "icon label"
+    "icon value";
+
+  align-items: center;
+
+  column-gap: 9px;
+
+  padding: 13px 15px;
+
+  background: var(--m365-gray-50);
+
+  border:
+    1px solid var(--m365-gray-200);
+
+  border-radius: 10px;
+}
+
+.m365-runtime > div svg {
+  grid-area: icon;
+
+  color: var(--m365-blue);
+}
+
+.m365-runtime > div span {
+  grid-area: label;
+
+  color: var(--m365-gray-600);
+
+  font-size: 10px;
+  font-weight: 750;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.035em;
+}
+
+.m365-runtime > div strong {
+  grid-area: value;
+
+  min-width: 0;
+
+  overflow: hidden;
+
+  color: var(--m365-navy);
+
+  font-size: 12px;
+  font-weight: 800;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   ASSESSMENT ERROR
+   ========================================================= */
+
+.m365-assessment-error {
+  display: flex;
+
+  gap: 12px;
+
+  margin-top: 18px;
+
+  padding: 14px 16px;
+
+  color: var(--m365-red);
+
+  background: var(--m365-red-soft);
+
+  border:
+    1px solid #f3c5c1;
+
+  border-radius: 10px;
+}
+
+.m365-assessment-error > svg {
+  flex-shrink: 0;
+}
+
+.m365-assessment-error strong {
+  display: block;
+
+  margin-bottom: 4px;
+
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.m365-assessment-error p {
+  margin: 0;
+
+  color: #8c3d36;
+
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* =========================================================
+   RESULTS METRICS
+   ========================================================= */
+
+.m365-result-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 12px;
+
+  margin-bottom: 15px;
+}
+
+.m365-metric {
+  display: flex;
+  flex-direction: column;
+
+  min-height: 120px;
+
+  padding: 17px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #f9fbff 0%,
+      #f2f6fc 100%
+    );
+
+  border:
+    1px solid var(--m365-gray-200);
+
+  border-radius: 12px;
+}
+
+.m365-metric > span {
+  color: var(--m365-gray-600);
+
+  font-size: 10px;
+  font-weight: 750;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.045em;
+}
+
+.m365-metric strong {
+  margin: 8px 0 3px;
+
+  color: var(--m365-navy);
+
+  font-size: 27px;
+  line-height: 1;
+
+  font-weight: 850;
+
+  letter-spacing: -0.035em;
+}
+
+.m365-metric small {
+  margin-top: auto;
+
+  color: var(--m365-gray-500);
+
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+/* =========================================================
+   OUTCOME GRID
+   ========================================================= */
+
+.m365-outcome-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+.m365-outcome-grid > div {
+  min-height: 89px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  padding: 15px 17px;
+
+  border-radius: 11px;
+
+  border: 1px solid transparent;
+}
+
+.m365-outcome-grid span {
+  font-size: 10px;
+  font-weight: 850;
+
+  letter-spacing: 0.055em;
+}
+
+.m365-outcome-grid strong {
+  font-size: 24px;
+  font-weight: 850;
+}
+
+.m365-outcome-grid .pass {
+  color: var(--m365-green);
+
+  background: var(--m365-green-soft);
+
+  border-color: #c4edd0;
+}
+
+.m365-outcome-grid .fail {
+  color: var(--m365-red);
+
+  background: var(--m365-red-soft);
+
+  border-color: #f4cbc8;
+}
+
+.m365-outcome-grid .gap {
+  color: var(--m365-amber);
+
+  background: var(--m365-amber-soft);
+
+  border-color: #f1dfac;
+}
+
+.m365-outcome-grid .na {
+  color: var(--m365-gray-700);
+
+  background: var(--m365-gray-100);
+
+  border-color: var(--m365-gray-200);
+}
+
+/* =========================================================
+   SPINNER
+   ========================================================= */
+
+.spin {
+  animation:
+    m365-spin 900ms linear infinite;
+}
+
+@keyframes m365-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1180px) {
+  .m365-workloads {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .m365-result-grid,
+  .m365-outcome-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .m365-hero {
+    min-height: unset;
+
+    align-items: flex-start;
+    flex-direction: column;
+
+    padding: 25px;
+  }
+
+  .m365-state {
+    width: 100%;
+
+    justify-content: flex-start;
+  }
+
+  .m365-section-head {
+    flex-direction: column;
+  }
+
+  .m365-actions {
+    width: 100%;
+  }
+
+  .m365-actions button {
+    flex: 1;
+  }
+
+  .m365-runtime {
+    grid-template-columns: 1fr;
+  }
+
+  .m365-progress-header {
+    align-items: flex-start;
+    flex-direction: column;
+
+    gap: 5px;
+  }
+
+  .m365-progress-header span {
+    max-width: 100%;
+
+    text-align: left;
+  }
+}
+
+@media (max-width: 620px) {
+  .m365-workloads,
+  .m365-result-grid,
+  .m365-outcome-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .m365-connection-card,
+  .m365-assessment-card,
+  .m365-results {
+    padding: 18px;
+  }
+
+  .m365-actions {
+    flex-direction: column;
+  }
+
+  .m365-actions button {
+    width: 100%;
+  }
+
+  .m365-alert {
+    flex-wrap: wrap;
+  }
+
+  .m365-alert button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,2 @@
+param([string]$OutputRoot='C:\CloudOpt\reports')
+$ErrorActionPreference='Stop';$B='C:\CloudOpt\cloudopt-0.2.0-alpha\backend';Push-Location $B;try{& .\.venv\Scripts\python.exe -c "from pathlib import Path;from app.reporting.engine import build_model,export;m=build_model();p=export(m,Path(r'$OutputRoot')/m['publication_id']);print('REPORT EXPORT PASS',m['publication_id']);print('OUTPUT',p);[print(x.name) for x in sorted(p.iterdir())]";if($LASTEXITCODE-ne0){throw 'report export failed'}}finally{Pop-Location}

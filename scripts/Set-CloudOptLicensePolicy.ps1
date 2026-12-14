@@ -1,0 +1,2 @@
+param([ValidateSet(30,60,90,180)][int]$InactivityDays=90,[string]$BaseCurrency='USD',[string[]]$DisplayCurrencies=@('USD','KES','ZAR'))
+$p='C:\CloudOpt\cloudopt-0.2.0-alpha\backend\data\m365_license_policy.json';$d=Get-Content $p -Raw|ConvertFrom-Json -AsHashtable;$d.inactivity_days=$InactivityDays;$d.base_currency=$BaseCurrency;$d.display_currencies=$DisplayCurrencies;$d|ConvertTo-Json -Depth 15|Set-Content $p -Encoding UTF8;Write-Host "Licence policy saved: inactivity=$InactivityDays base=$BaseCurrency" -ForegroundColor Green

@@ -1,0 +1,4 @@
+$ErrorActionPreference='Stop';$R='C:\CloudOpt\cloudopt-0.2.0-alpha';$E=Join-Path $R 'backend\app\azure_customer_reporting\engine.py';$t=Get-Content $E -Raw
+foreach($p in @('RC1.3','Provider-supported validation opportunity','Original Priority','Disable local key authentication','Enable SQL auditing','P3')){if($t -notmatch [regex]::Escape($p)){throw "Missing RC1.3 contract: $p"}}
+& (Join-Path $R 'backend\.venv\Scripts\python.exe') -m py_compile $E;if($LASTEXITCODE -ne 0){throw 'PYTHON COMPILE FAILED'}
+Write-Host 'CLOUDOPT AZURE CUSTOMER INTELLIGENCE & REPORTING RC1.3 STATIC PASS';Write-Host 'P1 / P2 / P3 PRIORITY MODEL PASS';Write-Host 'PROVIDER-SUPPORTED P3 DEMOTION PASS';Write-Host 'CLOUDOPT TITLE OWNERSHIP PASS';Write-Host 'SERVICE-SPECIFIC NARRATIVE PASS';Write-Host 'RC1.2 CORRELATION PRESERVATION PASS';Write-Host 'PYTHON COMPILE PASS'

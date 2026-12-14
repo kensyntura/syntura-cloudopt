@@ -1,0 +1,5 @@
+param([string]$Output='C:\CloudOpt\cloudopt-0.2.0-alpha\backend\data\m365_shared_mailboxes.json')
+$ErrorActionPreference='Stop';Connect-ExchangeOnline -ShowBanner:$false
+$boxes=@(Get-EXOMailbox -RecipientTypeDetails SharedMailbox -ResultSize Unlimited -Properties ArchiveStatus,LitigationHoldEnabled,RetentionHoldEnabled,PrimarySmtpAddress,DisplayName,ExternalDirectoryObjectId)
+$rows=@();foreach($m in $boxes){$rows+=[ordered]@{id=$m.ExternalDirectoryObjectId;display_name=$m.DisplayName;primary_smtp_address=[string]$m.PrimarySmtpAddress;archive_enabled=([string]$m.ArchiveStatus-eq'Active');litigation_hold=[bool]$m.LitigationHoldEnabled;retention_hold=[bool]$m.RetentionHoldEnabled;advanced_security_required=$false;has_paid_license=$false;annual_license_value=$null}}
+$r=[ordered]@{schema_version='1.0';state='COLLECTED';collected_at=(Get-Date).ToUniversalTime().ToString('o');mailboxes=$rows;note='Paid licence correlation defaults false until Graph licence assignment is matched by object ID.'};$r|ConvertTo-Json -Depth 15|Set-Content $Output -Encoding UTF8;Write-Host "SHARED MAILBOX PASS | Mailboxes=$($rows.Count)" -ForegroundColor Green

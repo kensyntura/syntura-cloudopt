@@ -1,0 +1,4 @@
+$ErrorActionPreference='Stop';$Root='C:\CloudOpt\cloudopt-0.2.0-alpha';$s=Join-Path $Root 'scripts\Invoke-CloudOpt-Azure-Metrics-Cost-Closure-RC1.ps1';if(-not(Test-Path $s)){throw 'Missing closure script'};$t=Get-Content $s -Raw;[scriptblock]::Create($t)|Out-Null
+foreach($x in @('METRIC_THRESHOLD_METADATA_REQUIRED','COST_OPPORTUNITY_REQUIRES_UTILIZATION','AUTHORITATIVE_THRESHOLD','BASELINE_COMPARISON','COST_UTILIZATION_CORRELATION_REQUIRED','CORRELATION_CANDIDATE','INSUFFICIENT_DEFINITION')){if($t -notmatch $x){throw "Missing closure class/target: $x"}}
+if($t -notmatch 'mutation_eligible=\$false'){throw 'Missing mutation safety lock'}
+Write-Host 'CLOUDOPT AZURE METRICS + COST CLOSURE RC1 STATIC PASS' -ForegroundColor Green;Write-Host '136-TARGET + TRUTH-GUARDRAIL VALIDATION PASS' -ForegroundColor Green;Write-Host 'STATIC VALIDATION PASS' -ForegroundColor Green

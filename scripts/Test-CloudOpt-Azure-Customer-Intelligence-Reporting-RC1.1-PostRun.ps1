@@ -1,0 +1,7 @@
+param([string]$Root='C:\CloudOpt\cloudopt-0.2.0-alpha')
+$ErrorActionPreference='Stop';$Latest=Join-Path $Root 'backend\data\azure_customer_reporting\latest.json';$Csv=Join-Path $Root 'backend\data\azure_customer_reporting\CloudOpt-Azure-Recommendations.csv'
+if(-not(Test-Path $Latest)){throw 'Generate RC1.1 reports first'};if(-not(Test-Path $Csv)){throw 'Recommendations CSV missing'};$m=Get-Content $Latest -Raw|ConvertFrom-Json;$r=@(Import-Csv $Csv)
+if($m.quality_gate.state -ne 'PASS'){throw 'RC1.1 quality gate did not pass'}
+$bad=@($r|Where-Object{$_.Resource -eq 'Azure environment' -or $_.Confidence -eq 'BLOCKED' -or $_.Title -eq 'Review Azure optimization opportunity' -or $_.'CloudOpt Recommendation' -like 'Validate the observed configuration*'});if($bad.Count -gt 0){throw "RC1.1 customer recommendation violations: $($bad.Count)"}
+$hash=@($r|Where-Object{$_.Resource -match '^[a-fA-F0-9-]{32,}$'});if($hash.Count -gt 0){throw "Hash resources remain: $($hash.Count)"}
+Write-Host 'CLOUDOPT AZURE CUSTOMER INTELLIGENCE & REPORTING RC1.1 POST-RUN PASS' -ForegroundColor Green;Write-Host "Confirmed customer recommendations: $($r.Count)";Write-Host "Customer actions separated: $($m.classification_summary.CUSTOMER_ACTION)";Write-Host "Evidence gaps separated: $($m.classification_summary.EVIDENCE_GAP)";Write-Host "Assessment boundaries separated: $($m.classification_summary.ASSESSMENT_BOUNDARY)";Write-Host 'ZERO BLOCKED / GENERIC / HASH RECOMMENDATIONS PASS'

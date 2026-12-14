@@ -1,0 +1,25 @@
+# Source-only staging policy.
+# Prefix entries permit only the listed source extensions beneath that directory.
+prefix backend/app/ .py
+prefix backend/tests/ .py
+prefix frontend/src/ .ts .tsx .js .jsx .css
+prefix scripts/ .py .ps1
+prefix docs/ .md
+
+# Exact, reviewed source, documentation, and dependency-manifest paths.
+# Dockerfiles are intentionally excluded pending separate review.
+file .gitignore
+file .github/copilot-instructions.md
+file SOURCE_STAGING_ALLOWLIST.txt
+file scripts/validate_staged_files.py
+file frontend/index.html
+file frontend/vite.config.ts
+file README.md
+file EXPERIENCE_ACCEPTANCE.md
+file NEXT_PROVIDER_PHASE.md
+file PROJECT_STATE.md
+file UPGRADE.md
+file VALIDATION_GATE.md
+file backend/requirements.txt
+file frontend/package.json
+file frontend/package-lock.json
