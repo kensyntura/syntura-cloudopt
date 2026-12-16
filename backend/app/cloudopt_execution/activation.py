@@ -13,6 +13,10 @@ from .authz import (
 
 def _scoped_route(method,path):
     parts=path.strip('/').split('/')
+    if parts==['api','v1','scoped','onboarding','plan']:
+        return method=='POST'
+    if len(parts)==8 and parts[:4]==['api','v1','scoped','onboarding'] and parts[7]=='status':
+        return method=='GET' and all(SCOPE_SEGMENT.fullmatch(x) for x in parts[4:7])
     if method=='GET' and parts==['api','v1','scoped','environments']:return True
     if method=='POST' and parts==['api','v1','scoped','assessment-plan']:return True
     if method=='POST' and parts==['api','v1','scoped','runs']:return True

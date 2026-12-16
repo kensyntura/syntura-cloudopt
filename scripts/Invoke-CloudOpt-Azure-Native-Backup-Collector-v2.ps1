@@ -1,4 +1,8 @@
-param([string]$CustomerId='syntura',[string]$EnvironmentId='production',[string]$Root='C:\CloudOpt\cloudopt-0.2.0-alpha')
+param(
+ [Parameter(Mandatory=$true)][ValidateNotNullOrEmpty()][string]$CustomerId,
+ [Parameter(Mandatory=$true)][ValidateNotNullOrEmpty()][string]$EnvironmentId,
+ [Parameter(Mandatory=$true)][ValidateNotNullOrEmpty()][string]$Root
+)
 $ErrorActionPreference='Stop'
 if(-not (Get-Module -ListAvailable Az.Accounts)){throw 'Az.Accounts is required.'}
 $ctx=Get-AzContext;if(-not $ctx){throw 'No active Azure context. Run Connect-AzAccount first.'}

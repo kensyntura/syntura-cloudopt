@@ -1,8 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { PublicClientApplication, InteractionRequiredAuthError, type AccountInfo } from '@azure/msal-browser';
 
-const CLIENT_ID = '3f171eb9-7f7d-4a83-8a47-d541b3d992b9';
-const API_SCOPE = 'api://3c4ac028-6232-488a-9f49-0f983f7838c2/CloudOpt.Read';
+const CLIENT_ID = String(import.meta.env.VITE_ENTRA_CLIENT_ID ?? '').trim();
+const API_SCOPE = String(import.meta.env.VITE_ENTRA_API_SCOPE ?? '').trim();
+if (!/^[0-9a-fA-F-]{36}$/.test(CLIENT_ID) || !API_SCOPE.startsWith('api://') || !API_SCOPE.endsWith('/CloudOpt.Read')) {
+  throw new Error('CloudOpt Entra client ID and delegated API scope must be configured for this deployment');
+}
 const API_EXECUTE_SCOPE = API_SCOPE.replace(/\/CloudOpt\.Read$/, '/CloudOpt.Execute');
 const msal = new PublicClientApplication({
   auth: { clientId: CLIENT_ID, authority: 'https://login.microsoftonline.com/organizations', redirectUri: window.location.origin },

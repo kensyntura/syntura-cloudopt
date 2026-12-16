@@ -320,3 +320,7 @@ app.include_router(cloudopt_scoped_financial_router)
 
 from app.cloudopt_execution.scoped_reporting_api import router as cloudopt_scoped_reporting_router
 app.include_router(cloudopt_scoped_reporting_router)
+
+# CLOUDOPT_8314_CONTROLLED_ONBOARDING
+from app.cloudopt_execution.onboarding_api import router as cloudopt_onboarding_router
+app.include_router(cloudopt_onboarding_router)

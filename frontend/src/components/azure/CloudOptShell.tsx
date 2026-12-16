@@ -1,3 +1,4 @@
+import AuthorizedAzureJourney from '../customer-journey/AuthorizedAzureJourney';
 import CloudOptPlanValidation from './CloudOptPlanValidation';
 import CloudOptExecutionControls from './CloudOptExecutionControls';
 import React,{useCallback,useMemo,useState} from 'react';
@@ -27,6 +28,10 @@ export default function CloudOptShell(){
  function changeProvider(value:Provider){setProvider(value);setDomain('security');setSelected(['security']);setShowLegacy(false)}
  const handleAuthorizedEnvironment=useCallback((env:AuthorizedEnvironment|null)=>{setAuthorizedEnvironment(env);setCustomer(env?.customer??"");setEnvironment(env?.subscription??"");if(env&&["azure","m365","aws","gcp"].includes(env.provider))setProvider(env.provider as Provider)},[]);return <div className="co-shell"><header className="co-head"><div><strong>CloudOpt</strong><small>Unified cloud assessment and optimization</small></div><span className="co-badge">Assessment planning preview</span></header>
  <CloudOptAuth onEnvironment={handleAuthorizedEnvironment}/>
+<details className="co-existing" aria-label="Authorized Azure customer journey">
+  <summary>Open authorized Azure customer journey</summary>
+  <AuthorizedAzureJourney openAzure={() => setSection('assessments')} />
+</details>
  <nav className="co-nav" aria-label="CloudOpt product navigation">{(['overview','connections','assessments','optimization','analytics','reports','administration'] as const).map(item=><button type="button" key={item} aria-current={section===item?'page':undefined} onClick={()=>setSection(item)}>{title(item)}</button>)}</nav>
  <main className="co-content">{section==='assessments'?<><h1>Choose your assessment</h1><p>Configure the customer, provider, assessment focus and depth. Execution remains disabled until authenticated customer authorization and provider-specific orchestration are connected.</p>
  <div className="co-form"><label>Cloud provider<select value={provider} onChange={e=>changeProvider(e.target.value as Provider)}>{(Object.keys(label) as Provider[]).map(p=><option key={p} value={p}>{label[p]}</option>)}</select></label>
