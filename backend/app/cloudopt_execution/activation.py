@@ -1,4 +1,4 @@
-"""CloudOpt 8.3.13.3: fail-closed ASGI authorization gate for CloudOpt API.
+"""CloudOpt 8.3.14: fail-closed ASGI authorization gate for CloudOpt API.
 No activation without explicit environment configuration and exact grants.
 """
 import os
@@ -22,6 +22,8 @@ def _scoped_route(method,path):
         return method=='POST' and all(SCOPE_SEGMENT.fullmatch(value) for value in parts[4:9])
     if len(parts)==11 and parts[:4]==['api','v1','scoped','runs'] and parts[9:]==['reports','preview']:
         return method in {'GET','POST'} and all(SCOPE_SEGMENT.fullmatch(value) for value in parts[4:9])
+    if len(parts)==12 and parts[:4]==['api','v1','scoped','runs'] and parts[9:11]==['reports','download']:
+        return method=='GET' and all(SCOPE_SEGMENT.fullmatch(value) for value in parts[4:9]) and bool(SCOPE_SEGMENT.fullmatch(parts[11]))
     if len(parts)==9 and parts[:4]==['api','v1','scoped','product']:
         return method=='GET' and all(SCOPE_SEGMENT.fullmatch(value) for value in parts[4:9])
     if parts[:4]==['api','v1','scoped','azure'] and len(parts) in (8,9):
