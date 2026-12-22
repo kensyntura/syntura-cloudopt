@@ -3,21 +3,26 @@ import { PublicClientApplication, InteractionRequiredAuthError, type AccountInfo
 
 const CLIENT_ID = String(import.meta.env.VITE_ENTRA_CLIENT_ID ?? '').trim();
 const API_SCOPE = String(import.meta.env.VITE_ENTRA_API_SCOPE ?? '').trim();
-if (!/^[0-9a-fA-F-]{36}$/.test(CLIENT_ID) || !API_SCOPE.startsWith('api://') || !API_SCOPE.endsWith('/CloudOpt.Read')) {
-  throw new Error('CloudOpt Entra client ID and delegated API scope must be configured for this deployment');
-}
+const ENTRA_CONFIGURED = /^[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$/.test(CLIENT_ID)
+  && /^api:\/\/[^\s/]+\/CloudOpt\.Read$/.test(API_SCOPE);
 const API_EXECUTE_SCOPE = API_SCOPE.replace(/\/CloudOpt\.Read$/, '/CloudOpt.Execute');
-const msal = new PublicClientApplication({
+// No MSAL instance is constructed when deployment configuration is absent.
+const msal = ENTRA_CONFIGURED ? new PublicClientApplication({
   auth: { clientId: CLIENT_ID, authority: 'https://login.microsoftonline.com/organizations', redirectUri: window.location.origin },
   cache: { cacheLocation: 'sessionStorage' }
-});
+}) : null;
 let initialization: Promise<void> | undefined;
+function requireMsal(): PublicClientApplication {
+  if (!msal) throw new Error('CloudOpt Entra configuration required');
+  return msal;
+}
 function initialize(): Promise<void> {
+  const client = requireMsal();
   if (!initialization) {
     initialization = (async () => {
-      await msal.initialize();
-      const redirect = await msal.handleRedirectPromise();
-      if (redirect?.account) msal.setActiveAccount(redirect.account);
+      await client.initialize();
+      const redirect = await client.handleRedirectPromise();
+      if (redirect?.account) client.setActiveAccount(redirect.account);
     })().catch(error => { initialization = undefined; throw error; });
   }
   return initialization;
@@ -26,16 +31,17 @@ export type AuthorizedEnvironment = { customer: string; provider: string; tenant
 type State = { account: AccountInfo | null; environments: AuthorizedEnvironment[]; status: string; loading: boolean };
 const key = (e: AuthorizedEnvironment) => [e.customer, e.provider, e.tenant, e.subscription, e.run_id].join('|');
 export async function acquireCloudOptToken(permission: 'read' | 'execute' = 'read'): Promise<string> {
+  const client = requireMsal();
   await initialize();
-  const account = msal.getActiveAccount() ?? msal.getAllAccounts()[0];
+  const account = client.getActiveAccount() ?? client.getAllAccounts()[0];
   if (!account) throw new Error('Sign in before requesting CloudOpt access');
-  msal.setActiveAccount(account);
+  client.setActiveAccount(account);
   const scopes = [permission === 'execute' ? API_EXECUTE_SCOPE : API_SCOPE];
   try {
-    return (await msal.acquireTokenSilent({ account, scopes })).accessToken;
+    return (await client.acquireTokenSilent({ account, scopes })).accessToken;
   } catch (error) {
     if (!(error instanceof InteractionRequiredAuthError)) throw error;
-    return (await msal.acquireTokenPopup({ account, scopes })).accessToken;
+    return (await client.acquireTokenPopup({ account, scopes })).accessToken;
   }
 }
 function safeError(error: unknown): string {
@@ -44,7 +50,7 @@ function safeError(error: unknown): string {
   return String(code).replace(/[^a-zA-Z0-9_.-]/g, '').slice(0, 80);
 }
 export default function CloudOptAuth({ onEnvironment }: { onEnvironment: (environment: AuthorizedEnvironment | null) => void }) {
-  const [state, setState] = useState<State>({ account: null, environments: [], status: 'Checking sign-in', loading: true });
+  const [state, setState] = useState<State>({ account: null, environments: [], status: ENTRA_CONFIGURED ? 'Checking sign-in' : 'Microsoft Entra configuration required. Customer access is disabled.', loading: ENTRA_CONFIGURED });
   const [refresh, setRefresh] = useState(0);
   const [selected, setSelected] = useState('');
   const onEnvironmentRef = useRef(onEnvironment);
@@ -53,6 +59,8 @@ export default function CloudOptAuth({ onEnvironment }: { onEnvironment: (enviro
   const clear = useCallback(() => { setSelected(''); onEnvironmentRef.current(null); }, []);
 
   useEffect(() => {
+    if (!ENTRA_CONFIGURED) { clear(); return; }
+    const client = requireMsal();
     let disposed = false;
     const id = ++sequence.current;
     const current = () => !disposed && id === sequence.current;
@@ -60,17 +68,17 @@ export default function CloudOptAuth({ onEnvironment }: { onEnvironment: (enviro
       setState(s => ({ ...s, loading: true, status: 'Checking sign-in' }));
       try {
         await initialize();
-        const account = msal.getActiveAccount() ?? msal.getAllAccounts()[0] ?? null;
+        const account = client.getActiveAccount() ?? client.getAllAccounts()[0] ?? null;
         if (!current()) return;
         if (!account) {
           clear();
           setState({ account: null, environments: [], status: 'Sign in to view authorized customer environments', loading: false });
           return;
         }
-        msal.setActiveAccount(account);
+        client.setActiveAccount(account);
         let token;
         try {
-          token = await msal.acquireTokenSilent({ account, scopes: [API_SCOPE] });
+          token = await client.acquireTokenSilent({ account, scopes: [API_SCOPE] });
         } catch (error) {
           if (!current()) return;
           clear();
@@ -93,8 +101,7 @@ export default function CloudOptAuth({ onEnvironment }: { onEnvironment: (enviro
       } catch (error) {
         if (!current()) return;
         clear();
-        // Preserve a restored account even when environment loading fails.
-        const account = msal.getActiveAccount() ?? msal.getAllAccounts()[0] ?? null;
+        const account = client.getActiveAccount() ?? client.getAllAccounts()[0] ?? null;
         setState({ account, environments: [], status: `Authentication or authorization unavailable (${safeError(error)}). No customer data loaded.`, loading: false });
       }
     }
@@ -103,11 +110,13 @@ export default function CloudOptAuth({ onEnvironment }: { onEnvironment: (enviro
   }, [refresh, clear]);
 
   async function signIn() {
-    try { await initialize(); await msal.loginRedirect({ scopes: [API_SCOPE] }); }
+    if (!ENTRA_CONFIGURED) return;
+    try { await initialize(); await requireMsal().loginRedirect({ scopes: [API_SCOPE] }); }
     catch (error) { setState(s => ({ ...s, status: `Sign-in could not be started (${safeError(error)})`, loading: false })); }
   }
   async function signOut() {
-    try { await initialize(); clear(); await msal.logoutRedirect({ account: state.account ?? undefined, postLogoutRedirectUri: window.location.origin }); }
+    if (!ENTRA_CONFIGURED) return;
+    try { await initialize(); clear(); await requireMsal().logoutRedirect({ account: state.account ?? undefined, postLogoutRedirectUri: window.location.origin }); }
     catch (error) { setState(s => ({ ...s, status: `Sign-out failed (${safeError(error)})`, loading: false })); }
   }
   function choose(value: string) {
@@ -115,9 +124,9 @@ export default function CloudOptAuth({ onEnvironment }: { onEnvironment: (enviro
     onEnvironmentRef.current(state.environments.find(e => key(e) === value) ?? null);
   }
   return <section className="co-auth" aria-label="CloudOpt authentication">
-    <div><strong>Customer access</strong><p aria-live="polite">{state.status}</p>{state.account && <small>Signed in: {state.account.username}</small>}</div>
+    <div><strong>Customer access</strong><p aria-live="polite" role="status">{state.status}</p>{state.account && <small>Signed in: {state.account.username}</small>}</div>
     <div className="co-auth-actions">{!state.account ?
-      <button type="button" onClick={() => void signIn()} disabled={state.loading}>Sign in with Microsoft</button> : <>
+      <button type="button" onClick={() => void signIn()} disabled={state.loading || !ENTRA_CONFIGURED}>Sign in with Microsoft</button> : <>
         <label>Authorized environment<select value={selected} onChange={e => choose(e.target.value)} disabled={state.loading || !state.environments.length}>
           <option value="">Select authorized environment</option>
           {state.environments.map(e => <option key={key(e)} value={key(e)}>{e.display_name || `${e.customer} / ${e.provider} / ${e.subscription}`}</option>)}

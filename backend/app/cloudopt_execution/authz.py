@@ -29,7 +29,8 @@ def validate_bearer(header,tenant_id,audience):
   key=PyJWKClient(keys).get_signing_key_from_jwt(token).key
   claims=jwt.decode(token,key,algorithms=['RS256'],audience=audience,issuer=issuer,
                     options={'require':['exp','iat','iss','aud','tid','oid']},leeway=60)
- except Exception as exc:raise AuthenticationError('Invalid access token') from exc
+ except Exception as exc:
+  raise AuthenticationError('Invalid access token') from exc
  if str(claims.get('tid','')).lower()!=tenant_id.lower():raise AuthenticationError('Tenant claim mismatch')
  # Access token must carry an API delegated scope or app role.
  permissions=tuple(str(claims.get('scp','')).split())+tuple(claims.get('roles') or [])

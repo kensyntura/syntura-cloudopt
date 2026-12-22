@@ -25,6 +25,12 @@ class TokenStore:
         with self._lock:
             self._values[subject] = dict(cache)
 
+    def consume(self, subject: str) -> dict[str, Any] | None:
+        # Atomic one-time state retrieval under the existing lock.
+        with self._lock:
+            value = self._values.pop(subject, None)
+            return dict(value) if value else None
+
     def delete(self, subject: str) -> None:
         with self._lock:
             self._values.pop(subject, None)

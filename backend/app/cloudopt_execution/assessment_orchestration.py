@@ -106,6 +106,8 @@ def execute_scoped_run(customer:str,provider:str,tenant:str,subscription:str,run
             and str(item.get('tenant_id','')).lower()==tenant.lower()
         ]
         token=_token(session_id,minimum_ttl_seconds=900)
+        if token and str(token.get('tenant_id') or '').lower()!=tenant.lower():
+            raise HTTPException(status_code=409,detail='Azure connection tenant does not match authorized run')
         if not visible or not token:raise HTTPException(status_code=409,detail='Authorized Azure subscription is not visible to this connection')
 
         scope=(customer,provider,tenant,subscription,run_id)
@@ -160,14 +162,21 @@ def execute_scoped_run(customer:str,provider:str,tenant:str,subscription:str,run
         result_path=run_directory/'azure_live_result.json'
         if result_path.is_symlink() or not result_path.is_file():raise RuntimeError('Azure worker result unavailable')
         result=json.loads(result_path.read_text(encoding='utf-8-sig'))
-        if result.get('run_id')!=run_id:raise RuntimeError('Azure worker result scope mismatch')
+        if (result.get('run_id')!=run_id
+            or str(result.get('tenant_id') or '').lower()!=tenant.lower()
+            or str(result.get('subscription_id') or '').lower()!=subscription.lower()):
+            raise RuntimeError('Azure worker result scope mismatch')
         manifest.update({
+            # EXECUTED means the worker returned a valid scoped result, not that
+            # assessment evidence or savings have passed quality gates.
             'state':'EXECUTED',
             'evidence_state':result.get('collection_state','UNKNOWN'),
             'assessment_state':result.get('assessment_state','UNKNOWN'),
             'integrity_state':result.get('integrity_state'),
             'finops_state':result.get('finops_state','UNKNOWN'),
             'financial_state':'NOT_VERIFIED',
+            'assessment_quality_state':result.get('assessment_state') or 'UNKNOWN',
+            'evidence_complete':bool(result.get('collection_state')=='COLLECTED' and result.get('reconciled') is True),
             'assessment_mutated':False,
             'execution_completed_utc':datetime.now(timezone.utc).isoformat(),
             'execution_result_file':'azure_live_result.json',

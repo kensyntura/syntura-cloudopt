@@ -50,6 +50,26 @@ def _decode_jwt_payload(token: str) -> dict[str, Any]:
         return {}
 
 
+def _verified_identity(id_token: str, client_id: str, nonce: str) -> dict[str, Any]:
+    # Verify the OAuth ID token using tenant-specific Microsoft signing keys.
+    import jwt
+    from jwt import PyJWKClient
+    untrusted = _decode_jwt_payload(id_token)
+    tenant = str(untrusted.get("tid") or "")
+    import re
+    if not re.fullmatch(r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}", tenant):
+        raise RuntimeError("Azure identity tenant unavailable")
+    issuer = f"https://login.microsoftonline.com/{tenant}/v2.0"
+    key = PyJWKClient(f"https://login.microsoftonline.com/{tenant}/discovery/v2.0/keys").get_signing_key_from_jwt(id_token).key
+    claims = jwt.decode(id_token, key, algorithms=["RS256"], audience=client_id, issuer=issuer,
+                        options={"require": ["exp", "iat", "iss", "aud", "tid", "nonce"]}, leeway=60)
+    if not secrets.compare_digest(str(claims.get("nonce") or ""), nonce):
+        raise RuntimeError("Azure OAuth nonce mismatch")
+    if not (claims.get("oid") or claims.get("sub")):
+        raise RuntimeError("Azure identity subject missing")
+    return claims
+
+
 def _post_form(url: str, values: dict[str, str]) -> dict[str, Any]:
     data = urllib.parse.urlencode(values).encode("utf-8")
     request = urllib.request.Request(url, data=data, method="POST", headers={"Content-Type": "application/x-www-form-urlencoded"})
@@ -58,7 +78,7 @@ def _post_form(url: str, values: dict[str, str]) -> dict[str, Any]:
             return json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"Microsoft token request failed ({exc.code}): {detail}") from exc
+        raise RuntimeError(f"Microsoft token request failed ({exc.code})") from exc
 
 
 def _get_json(url: str, access_token: str) -> dict[str, Any]:
@@ -68,17 +88,20 @@ def _get_json(url: str, access_token: str) -> dict[str, Any]:
             return json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"Azure Resource Manager request failed ({exc.code}): {detail}") from exc
+        raise RuntimeError(f"Azure Resource Manager request failed ({exc.code})") from exc
 
 
 def begin_authorization(session_id: str = SESSION) -> str:
+    if not session_id.startswith("azure-principal-"):
+        raise RuntimeError("Unscoped Azure authorization is disabled")
     cfg = _config()
     if not cfg["client_id"] or not cfg["redirect_uri"]:
         raise RuntimeError("Set CLOUDOPT_ENTRA_CLIENT_ID and CLOUDOPT_ENTRA_REDIRECT_URI before authorizing Azure.")
     verifier = _b64url(secrets.token_bytes(64))
     challenge = _b64url(hashlib.sha256(verifier.encode("ascii")).digest())
     state = secrets.token_urlsafe(32)
-    store.save(_pending_session(state), {"state": state, "code_verifier": verifier, "created_at": int(time.time()), "session_id": session_id})
+    nonce = secrets.token_urlsafe(32)
+    store.save(_pending_session(state), {"state": state, "nonce": nonce, "code_verifier": verifier, "created_at": int(time.time()), "session_id": session_id})
     query = urllib.parse.urlencode({
         "client_id": cfg["client_id"],
         "response_type": "code",
@@ -86,6 +109,7 @@ def begin_authorization(session_id: str = SESSION) -> str:
         "response_mode": "query",
         "scope": " ".join(OIDC_SCOPES),
         "state": state,
+        "nonce": nonce,
         "code_challenge": challenge,
         "code_challenge_method": "S256",
         "prompt": "select_account",
@@ -96,12 +120,13 @@ def begin_authorization(session_id: str = SESSION) -> str:
 def complete_authorization(code: str, state: str) -> dict[str, Any]:
     cfg = _config()
     pending_key = _pending_session(state)
-    pending = store.load(pending_key) or {}
+    pending = store.consume(pending_key) or {}
     if not state or not secrets.compare_digest(state, str(pending.get("state") or "")):
         raise RuntimeError("Azure authorization state validation failed.")
-    if int(time.time()) - int(pending.get("created_at") or 0) > 600:
-        store.delete(pending_key)
-        raise RuntimeError("Azure authorization request expired. Start Connect Azure again.")
+    # State already consumed atomically before validation or code exchange.
+    age = int(time.time()) - int(pending.get("created_at") or 0)
+    if age < 0 or age > 600 or not pending.get("nonce") or not pending.get("session_id"):
+        raise RuntimeError("Azure authorization request expired or invalid")
     result = _post_form(
         f"https://login.microsoftonline.com/{cfg['tenant_mode']}/oauth2/v2.0/token",
         {
@@ -114,9 +139,13 @@ def complete_authorization(code: str, state: str) -> dict[str, Any]:
         },
     )
     if "access_token" not in result:
-        raise RuntimeError(f"Microsoft token response did not contain an access token: {result.get('error_description') or result}")
-    claims = _decode_jwt_payload(str(result.get("id_token") or result["access_token"]))
-    session_id = str(pending.get("session_id") or SESSION)
+        raise RuntimeError("Microsoft token response did not contain an access token")
+    if not result.get("id_token"):
+        raise RuntimeError("Azure identity token missing")
+    claims = _verified_identity(str(result["id_token"]), cfg["client_id"], str(pending["nonce"]))
+    session_id = str(pending["session_id"])
+    if not session_id.startswith("azure-principal-"):
+        raise RuntimeError("Unscoped Azure authorization is disabled")
     store.save(session_id, {
         "access_token": result["access_token"],
         "refresh_token": result.get("refresh_token"),
@@ -162,16 +191,29 @@ def subscriptions(session_id: str = SESSION) -> list[dict[str, Any]]:
     token = _token(session_id)
     if not token:
         return []
-    payload = _get_json(ARM_SUBSCRIPTIONS, str(token["access_token"]))
-    return [
-        {
-            "subscription_id": item.get("subscriptionId"),
-            "display_name": item.get("displayName"),
-            "state": item.get("state"),
-            "tenant_id": item.get("tenantId") or token.get("tenant_id"),
-        }
-        for item in payload.get("value", [])
-    ]
+    from urllib.parse import urlsplit
+    url = ARM_SUBSCRIPTIONS
+    output = []
+    seen_urls = set()
+    while url:
+        parts = urlsplit(url)
+        if parts.scheme != "https" or parts.netloc.lower() != "management.azure.com" or parts.path != "/subscriptions" or url in seen_urls:
+            raise RuntimeError("Untrusted or repeated Azure ARM pagination URL")
+        if len(seen_urls) >= 100:
+            raise RuntimeError("Azure ARM pagination limit exceeded")
+        seen_urls.add(url)
+        payload = _get_json(url, str(token["access_token"]))
+        if not isinstance(payload, dict) or not isinstance(payload.get("value"), list):
+            raise RuntimeError("Invalid Azure ARM subscription response")
+        for item in payload["value"]:
+            if not isinstance(item, dict):
+                continue
+            output.append({"subscription_id": item.get("subscriptionId"),
+                           "display_name": item.get("displayName"),
+                           "state": item.get("state"),
+                           "tenant_id": item.get("tenantId") or token.get("tenant_id")})
+        url = payload.get("nextLink")
+    return output
 
 
 def connection_status(session_id: str = SESSION) -> dict[str, Any]:

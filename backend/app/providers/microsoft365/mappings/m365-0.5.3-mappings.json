@@ -1,0 +1,181 @@
+{
+  "CO-M365-ID-001": {
+    "workload": "entra",
+    "test_ids": [
+      "CISA.MS.AAD.3.6"
+    ],
+    "aggregation": "all_must_pass"
+  },
+  "CO-M365-ID-002": {
+    "workload": "entra",
+    "test_ids": [
+      "CISA.MS.AAD.1.1"
+    ],
+    "aggregation": "all_must_pass"
+  },
+  "CO-M365-ID-003": {
+    "workload": "entra",
+    "test_ids": [],
+    "aggregation": "all_must_pass"
+  },
+  "CO-M365-EXO-001": {
+    "workload": "exchange",
+    "test_ids": [
+      "CISA.MS.EXO.1.1"
+    ],
+    "aggregation": "all_must_pass"
+  },
+  "CO-M365-EXO-002": {
+    "workload": "exchange",
+    "test_ids": [
+      "CISA.MS.EXO.13.1"
+    ],
+    "aggregation": "all_must_pass"
+  },
+  "CO-M365-TEAMS-001": {
+    "workload": "teams",
+    "test_ids": [
+      "MT.1047"
+    ],
+    "aggregation": "all_must_pass"
+  },
+  "CO-M365-TEAMS-002": {
+    "workload": "teams",
+    "test_ids": [],
+    "aggregation": "all_must_pass"
+  },
+  "CO-M365-SPO-001": {
+    "workload": "sharepoint",
+    "test_ids": [
+      "CISA.MS.SHAREPOINT.1.1",
+      "CISA.MS.SHAREPOINT.1.2"
+    ],
+    "aggregation": "all_must_pass"
+  },
+  "CO-M365-SPO-002": {
+    "workload": "sharepoint",
+    "test_ids": [
+      "CISA.MS.SHAREPOINT.3.1"
+    ],
+    "aggregation": "all_must_pass"
+  },
+  "CO-M365-DEF-001": {
+    "workload": "defender",
+    "test_ids": [
+      "CIS.M365.2.1.7"
+    ],
+    "aggregation": "all_must_pass"
+  },
+  "CO-M365-DEF-002": {
+    "workload": "defender",
+    "test_ids": [
+      "ORCA.115"
+    ],
+    "aggregation": "all_must_pass"
+  },
+  "CO-M365-DEF-003": {
+    "workload": "defender",
+    "test_ids": [
+      "ORCA.113"
+    ],
+    "aggregation": "all_must_pass"
+  },
+  "CO-M365-DEF-004": {
+    "workload": "defender",
+    "test_ids": [
+      "ORCA.236"
+    ],
+    "aggregation": "all_must_pass"
+  },
+  "CO-M365-DEF-005": {
+    "workload": "defender",
+    "test_ids": [
+      "ORCA.237"
+    ],
+    "aggregation": "all_must_pass"
+  },
+  "CO-M365-DEF-006": {
+    "workload": "defender",
+    "test_ids": [
+      "CIS.M365.2.1.4"
+    ],
+    "aggregation": "all_must_pass"
+  },
+  "CO-M365-DEF-007": {
+    "workload": "defender",
+    "test_ids": [
+      "ORCA.124"
+    ],
+    "aggregation": "all_must_pass"
+  },
+  "CO-M365-DEF-008": {
+    "workload": "defender",
+    "test_ids": [
+      "ORCA.140"
+    ],
+    "aggregation": "all_must_pass"
+  },
+  "CO-M365-DEF-009": {
+    "workload": "defender",
+    "test_ids": [
+      "ORCA.120.2"
+    ],
+    "aggregation": "all_must_pass"
+  },
+  "CO-M365-INT-001": {
+    "workload": "intune",
+    "test_ids": [
+      "MT.1123"
+    ],
+    "aggregation": "all_must_pass"
+  },
+  "CO-M365-INT-002": {
+    "workload": "intune",
+    "test_ids": [
+      "MT.1054"
+    ],
+    "aggregation": "all_must_pass"
+  },
+  "CO-M365-INT-003": {
+    "workload": "intune",
+    "test_ids": [
+      "MT.1214"
+    ],
+    "aggregation": "all_must_pass"
+  },
+  "CO-M365-INT-004": {
+    "workload": "intune",
+    "test_ids": [
+      "MT.1216"
+    ],
+    "aggregation": "all_must_pass"
+  },
+  "CO-M365-PUR-001": {
+    "workload": "purview",
+    "test_ids": [
+      "MT.1172"
+    ],
+    "aggregation": "all_must_pass"
+  },
+  "CO-M365-PUR-002": {
+    "workload": "purview",
+    "test_ids": [
+      "MT.1175"
+    ],
+    "aggregation": "all_must_pass"
+  },
+  "CO-M365-PUR-003": {
+    "workload": "purview",
+    "test_ids": [
+      "MT.1173"
+    ],
+    "aggregation": "all_must_pass"
+  },
+  "CO-M365-PUR-004": {
+    "workload": "purview",
+    "test_ids": [
+      "MT.1176"
+    ],
+    "aggregation": "all_must_pass"
+  }
+}

@@ -1,0 +1,864 @@
+{
+  "baseline_id": "cloudopt-m365-batch-a-b",
+  "version": "0.5.3",
+  "controls": [
+    {
+      "control_id": "CO-M365-ID-001",
+      "domain": "Identity & Access",
+      "workload": "entra",
+      "title": "Privileged identities require phishing-resistant authentication",
+      "severity": "CRITICAL",
+      "applicability": {
+        "service": "entra"
+      },
+      "minimum_evidence_confidence": 90,
+      "evidence_requirements": [
+        {
+          "source": "Exact Maester/ORCA mapping",
+          "workload": "entra"
+        }
+      ],
+      "evaluation_logic": {
+        "operator": "equals",
+        "expected": true
+      },
+      "framework_mappings": [
+        {
+          "framework": "CISA SCuBA",
+          "control": "CISA.MS.AAD.3.6"
+        }
+      ],
+      "remediation": {
+        "summary": "Require phishing-resistant MFA for highly privileged roles."
+      },
+      "verification": {
+        "method": "Re-run the exact mapped upstream tests and confirm PASS."
+      }
+    },
+    {
+      "control_id": "CO-M365-ID-002",
+      "domain": "Identity & Access",
+      "workload": "entra",
+      "title": "Legacy authentication is blocked",
+      "severity": "HIGH",
+      "applicability": {
+        "service": "entra"
+      },
+      "minimum_evidence_confidence": 90,
+      "evidence_requirements": [
+        {
+          "source": "Exact Maester/ORCA mapping",
+          "workload": "entra"
+        }
+      ],
+      "evaluation_logic": {
+        "operator": "equals",
+        "expected": true
+      },
+      "framework_mappings": [
+        {
+          "framework": "CISA SCuBA",
+          "control": "CISA.MS.AAD.1.1"
+        }
+      ],
+      "remediation": {
+        "summary": "Block legacy authentication with Conditional Access."
+      },
+      "verification": {
+        "method": "Re-run the exact mapped upstream tests and confirm PASS."
+      }
+    },
+    {
+      "control_id": "CO-M365-ID-003",
+      "domain": "Identity & Access",
+      "workload": "entra",
+      "title": "Emergency access accounts are maintained",
+      "severity": "HIGH",
+      "applicability": {
+        "service": "entra"
+      },
+      "minimum_evidence_confidence": 90,
+      "evidence_requirements": [
+        {
+          "source": "Exact Maester/ORCA mapping",
+          "workload": "entra"
+        }
+      ],
+      "evaluation_logic": {
+        "operator": "equals",
+        "expected": true
+      },
+      "framework_mappings": [
+        {
+          "framework": "Microsoft guidance",
+          "control": "Emergency access accounts"
+        }
+      ],
+      "remediation": {
+        "summary": "Maintain at least two monitored cloud-only emergency access accounts."
+      },
+      "verification": {
+        "method": "Re-run the exact mapped upstream tests and confirm PASS."
+      }
+    },
+    {
+      "control_id": "CO-M365-EXO-001",
+      "domain": "Exchange & Email Security",
+      "workload": "exchange",
+      "title": "External automatic forwarding is blocked",
+      "severity": "HIGH",
+      "applicability": {
+        "service": "exchange"
+      },
+      "minimum_evidence_confidence": 90,
+      "evidence_requirements": [
+        {
+          "source": "Exact Maester/ORCA mapping",
+          "workload": "exchange"
+        }
+      ],
+      "evaluation_logic": {
+        "operator": "equals",
+        "expected": true
+      },
+      "framework_mappings": [
+        {
+          "framework": "CISA SCuBA",
+          "control": "CISA.MS.EXO.1.1"
+        }
+      ],
+      "remediation": {
+        "summary": "Disable automatic forwarding to external domains except approved exceptions."
+      },
+      "verification": {
+        "method": "Re-run the exact mapped upstream tests and confirm PASS."
+      }
+    },
+    {
+      "control_id": "CO-M365-EXO-002",
+      "domain": "Exchange & Email Security",
+      "workload": "exchange",
+      "title": "Mailbox auditing is enabled",
+      "severity": "MEDIUM",
+      "applicability": {
+        "service": "exchange"
+      },
+      "minimum_evidence_confidence": 90,
+      "evidence_requirements": [
+        {
+          "source": "Exact Maester/ORCA mapping",
+          "workload": "exchange"
+        }
+      ],
+      "evaluation_logic": {
+        "operator": "equals",
+        "expected": true
+      },
+      "framework_mappings": [
+        {
+          "framework": "CISA SCuBA",
+          "control": "CISA.MS.EXO.13.1"
+        }
+      ],
+      "remediation": {
+        "summary": "Enable mailbox auditing and verify required audit operations."
+      },
+      "verification": {
+        "method": "Re-run the exact mapped upstream tests and confirm PASS."
+      }
+    },
+    {
+      "control_id": "CO-M365-TEAMS-001",
+      "domain": "Microsoft Teams",
+      "workload": "teams",
+      "title": "Anonymous users cannot start meetings",
+      "severity": "MEDIUM",
+      "applicability": {
+        "service": "teams"
+      },
+      "minimum_evidence_confidence": 90,
+      "evidence_requirements": [
+        {
+          "source": "Exact Maester/ORCA mapping",
+          "workload": "teams"
+        }
+      ],
+      "evaluation_logic": {
+        "operator": "equals",
+        "expected": true
+      },
+      "framework_mappings": [
+        {
+          "framework": "Maester",
+          "control": "MT.1047"
+        }
+      ],
+      "remediation": {
+        "summary": "Disable anonymous users starting meetings in applicable policies."
+      },
+      "verification": {
+        "method": "Re-run the exact mapped upstream tests and confirm PASS."
+      }
+    },
+    {
+      "control_id": "CO-M365-TEAMS-002",
+      "domain": "Microsoft Teams",
+      "workload": "teams",
+      "title": "External access is restricted to approved domains",
+      "severity": "MEDIUM",
+      "applicability": {
+        "service": "teams"
+      },
+      "minimum_evidence_confidence": 90,
+      "evidence_requirements": [
+        {
+          "source": "Exact Maester/ORCA mapping",
+          "workload": "teams"
+        }
+      ],
+      "evaluation_logic": {
+        "operator": "equals",
+        "expected": true
+      },
+      "framework_mappings": [
+        {
+          "framework": "Microsoft guidance",
+          "control": "Teams external access"
+        }
+      ],
+      "remediation": {
+        "summary": "Restrict federation to approved external domains where required."
+      },
+      "verification": {
+        "method": "Re-run the exact mapped upstream tests and confirm PASS."
+      }
+    },
+    {
+      "control_id": "CO-M365-SPO-001",
+      "domain": "SharePoint & OneDrive",
+      "workload": "sharepoint",
+      "title": "Default external sharing is restricted",
+      "severity": "HIGH",
+      "applicability": {
+        "service": "sharepoint"
+      },
+      "minimum_evidence_confidence": 90,
+      "evidence_requirements": [
+        {
+          "source": "Exact Maester/ORCA mapping",
+          "workload": "sharepoint"
+        }
+      ],
+      "evaluation_logic": {
+        "operator": "equals",
+        "expected": true
+      },
+      "framework_mappings": [
+        {
+          "framework": "CISA SCuBA",
+          "control": "CISA.MS.SHAREPOINT.1.1/1.2"
+        }
+      ],
+      "remediation": {
+        "summary": "Restrict SharePoint and OneDrive external sharing defaults."
+      },
+      "verification": {
+        "method": "Re-run the exact mapped upstream tests and confirm PASS."
+      }
+    },
+    {
+      "control_id": "CO-M365-SPO-002",
+      "domain": "SharePoint & OneDrive",
+      "workload": "sharepoint",
+      "title": "Anyone links expire within 30 days",
+      "severity": "MEDIUM",
+      "applicability": {
+        "service": "sharepoint"
+      },
+      "minimum_evidence_confidence": 90,
+      "evidence_requirements": [
+        {
+          "source": "Exact Maester/ORCA mapping",
+          "workload": "sharepoint"
+        }
+      ],
+      "evaluation_logic": {
+        "operator": "equals",
+        "expected": true
+      },
+      "framework_mappings": [
+        {
+          "framework": "CISA SCuBA",
+          "control": "CISA.MS.SHAREPOINT.3.1"
+        }
+      ],
+      "remediation": {
+        "summary": "Set anonymous link expiration to 30 days or less."
+      },
+      "verification": {
+        "method": "Re-run the exact mapped upstream tests and confirm PASS."
+      }
+    },
+    {
+      "control_id": "CO-M365-DEF-001",
+      "domain": "Defender & Threat Protection",
+      "workload": "defender",
+      "title": "An anti-phishing policy is configured",
+      "severity": "HIGH",
+      "applicability": {
+        "service": "defender"
+      },
+      "minimum_evidence_confidence": 90,
+      "evidence_requirements": [
+        {
+          "source": "Exact Maester/ORCA mapping",
+          "workload": "defender"
+        }
+      ],
+      "evaluation_logic": {
+        "operator": "equals",
+        "expected": true
+      },
+      "framework_mappings": [
+        {
+          "framework": "CIS Microsoft 365",
+          "control": "2.1.7"
+        }
+      ],
+      "remediation": {
+        "summary": "Create and assign an anti-phishing policy."
+      },
+      "verification": {
+        "method": "Re-run the exact mapped upstream tests and confirm PASS."
+      }
+    },
+    {
+      "control_id": "CO-M365-DEF-002",
+      "domain": "Defender & Threat Protection",
+      "workload": "defender",
+      "title": "Mailbox intelligence impersonation protection is enabled",
+      "severity": "HIGH",
+      "applicability": {
+        "service": "defender"
+      },
+      "minimum_evidence_confidence": 90,
+      "evidence_requirements": [
+        {
+          "source": "Exact Maester/ORCA mapping",
+          "workload": "defender"
+        }
+      ],
+      "evaluation_logic": {
+        "operator": "equals",
+        "expected": true
+      },
+      "framework_mappings": [
+        {
+          "framework": "ORCA",
+          "control": "ORCA.115"
+        }
+      ],
+      "remediation": {
+        "summary": "Enable mailbox intelligence based impersonation protection."
+      },
+      "verification": {
+        "method": "Re-run the exact mapped upstream tests and confirm PASS."
+      }
+    },
+    {
+      "control_id": "CO-M365-DEF-003",
+      "domain": "Defender & Threat Protection",
+      "workload": "defender",
+      "title": "Safe Links prevents user click-through",
+      "severity": "HIGH",
+      "applicability": {
+        "service": "defender"
+      },
+      "minimum_evidence_confidence": 90,
+      "evidence_requirements": [
+        {
+          "source": "Exact Maester/ORCA mapping",
+          "workload": "defender"
+        }
+      ],
+      "evaluation_logic": {
+        "operator": "equals",
+        "expected": true
+      },
+      "framework_mappings": [
+        {
+          "framework": "ORCA",
+          "control": "ORCA.113"
+        }
+      ],
+      "remediation": {
+        "summary": "Disable user click-through in Safe Links policies."
+      },
+      "verification": {
+        "method": "Re-run the exact mapped upstream tests and confirm PASS."
+      }
+    },
+    {
+      "control_id": "CO-M365-DEF-004",
+      "domain": "Defender & Threat Protection",
+      "workload": "defender",
+      "title": "Safe Links is enabled for email",
+      "severity": "HIGH",
+      "applicability": {
+        "service": "defender"
+      },
+      "minimum_evidence_confidence": 90,
+      "evidence_requirements": [
+        {
+          "source": "Exact Maester/ORCA mapping",
+          "workload": "defender"
+        }
+      ],
+      "evaluation_logic": {
+        "operator": "equals",
+        "expected": true
+      },
+      "framework_mappings": [
+        {
+          "framework": "ORCA",
+          "control": "ORCA.236"
+        }
+      ],
+      "remediation": {
+        "summary": "Enable Safe Links for email messages."
+      },
+      "verification": {
+        "method": "Re-run the exact mapped upstream tests and confirm PASS."
+      }
+    },
+    {
+      "control_id": "CO-M365-DEF-005",
+      "domain": "Defender & Threat Protection",
+      "workload": "defender",
+      "title": "Safe Links is enabled for Teams",
+      "severity": "HIGH",
+      "applicability": {
+        "service": "defender"
+      },
+      "minimum_evidence_confidence": 90,
+      "evidence_requirements": [
+        {
+          "source": "Exact Maester/ORCA mapping",
+          "workload": "defender"
+        }
+      ],
+      "evaluation_logic": {
+        "operator": "equals",
+        "expected": true
+      },
+      "framework_mappings": [
+        {
+          "framework": "ORCA",
+          "control": "ORCA.237"
+        }
+      ],
+      "remediation": {
+        "summary": "Enable Safe Links protection for Teams messages."
+      },
+      "verification": {
+        "method": "Re-run the exact mapped upstream tests and confirm PASS."
+      }
+    },
+    {
+      "control_id": "CO-M365-DEF-006",
+      "domain": "Defender & Threat Protection",
+      "workload": "defender",
+      "title": "Safe Attachments policy is enabled",
+      "severity": "HIGH",
+      "applicability": {
+        "service": "defender"
+      },
+      "minimum_evidence_confidence": 90,
+      "evidence_requirements": [
+        {
+          "source": "Exact Maester/ORCA mapping",
+          "workload": "defender"
+        }
+      ],
+      "evaluation_logic": {
+        "operator": "equals",
+        "expected": true
+      },
+      "framework_mappings": [
+        {
+          "framework": "CIS Microsoft 365",
+          "control": "2.1.4"
+        }
+      ],
+      "remediation": {
+        "summary": "Enable and assign Safe Attachments policies."
+      },
+      "verification": {
+        "method": "Re-run the exact mapped upstream tests and confirm PASS."
+      }
+    },
+    {
+      "control_id": "CO-M365-DEF-007",
+      "domain": "Defender & Threat Protection",
+      "workload": "defender",
+      "title": "Unknown malware attachments are blocked",
+      "severity": "HIGH",
+      "applicability": {
+        "service": "defender"
+      },
+      "minimum_evidence_confidence": 90,
+      "evidence_requirements": [
+        {
+          "source": "Exact Maester/ORCA mapping",
+          "workload": "defender"
+        }
+      ],
+      "evaluation_logic": {
+        "operator": "equals",
+        "expected": true
+      },
+      "framework_mappings": [
+        {
+          "framework": "ORCA",
+          "control": "ORCA.124"
+        }
+      ],
+      "remediation": {
+        "summary": "Configure Safe Attachments unknown malware response to block."
+      },
+      "verification": {
+        "method": "Re-run the exact mapped upstream tests and confirm PASS."
+      }
+    },
+    {
+      "control_id": "CO-M365-DEF-008",
+      "domain": "Defender & Threat Protection",
+      "workload": "defender",
+      "title": "High-confidence spam is quarantined",
+      "severity": "MEDIUM",
+      "applicability": {
+        "service": "defender"
+      },
+      "minimum_evidence_confidence": 90,
+      "evidence_requirements": [
+        {
+          "source": "Exact Maester/ORCA mapping",
+          "workload": "defender"
+        }
+      ],
+      "evaluation_logic": {
+        "operator": "equals",
+        "expected": true
+      },
+      "framework_mappings": [
+        {
+          "framework": "ORCA",
+          "control": "ORCA.140"
+        }
+      ],
+      "remediation": {
+        "summary": "Configure high-confidence spam action to quarantine."
+      },
+      "verification": {
+        "method": "Re-run the exact mapped upstream tests and confirm PASS."
+      }
+    },
+    {
+      "control_id": "CO-M365-DEF-009",
+      "domain": "Defender & Threat Protection",
+      "workload": "defender",
+      "title": "Zero Hour Auto Purge is enabled for malware",
+      "severity": "MEDIUM",
+      "applicability": {
+        "service": "defender"
+      },
+      "minimum_evidence_confidence": 90,
+      "evidence_requirements": [
+        {
+          "source": "Exact Maester/ORCA mapping",
+          "workload": "defender"
+        }
+      ],
+      "evaluation_logic": {
+        "operator": "equals",
+        "expected": true
+      },
+      "framework_mappings": [
+        {
+          "framework": "ORCA",
+          "control": "ORCA.120.2"
+        }
+      ],
+      "remediation": {
+        "summary": "Enable ZAP for malware."
+      },
+      "verification": {
+        "method": "Re-run the exact mapped upstream tests and confirm PASS."
+      }
+    },
+    {
+      "control_id": "CO-M365-INT-001",
+      "domain": "Endpoint & Intune",
+      "workload": "intune",
+      "title": "BitLocker full-disk encryption is configured",
+      "severity": "HIGH",
+      "applicability": {
+        "service": "intune"
+      },
+      "minimum_evidence_confidence": 90,
+      "evidence_requirements": [
+        {
+          "source": "Exact Maester/ORCA mapping",
+          "workload": "intune"
+        }
+      ],
+      "evaluation_logic": {
+        "operator": "equals",
+        "expected": true
+      },
+      "framework_mappings": [
+        {
+          "framework": "Maester",
+          "control": "MT.1123"
+        }
+      ],
+      "remediation": {
+        "summary": "Configure and enforce BitLocker full-disk encryption."
+      },
+      "verification": {
+        "method": "Re-run the exact mapped upstream tests and confirm PASS."
+      }
+    },
+    {
+      "control_id": "CO-M365-INT-002",
+      "domain": "Endpoint & Intune",
+      "workload": "intune",
+      "title": "Devices without compliance policy are marked noncompliant",
+      "severity": "HIGH",
+      "applicability": {
+        "service": "intune"
+      },
+      "minimum_evidence_confidence": 90,
+      "evidence_requirements": [
+        {
+          "source": "Exact Maester/ORCA mapping",
+          "workload": "intune"
+        }
+      ],
+      "evaluation_logic": {
+        "operator": "equals",
+        "expected": true
+      },
+      "framework_mappings": [
+        {
+          "framework": "Maester",
+          "control": "MT.1054"
+        }
+      ],
+      "remediation": {
+        "summary": "Set the built-in compliance policy to mark unassigned devices noncompliant."
+      },
+      "verification": {
+        "method": "Re-run the exact mapped upstream tests and confirm PASS."
+      }
+    },
+    {
+      "control_id": "CO-M365-INT-003",
+      "domain": "Endpoint & Intune",
+      "workload": "intune",
+      "title": "macOS compliance requires System Integrity Protection",
+      "severity": "MEDIUM",
+      "applicability": {
+        "service": "intune"
+      },
+      "minimum_evidence_confidence": 90,
+      "evidence_requirements": [
+        {
+          "source": "Exact Maester/ORCA mapping",
+          "workload": "intune"
+        }
+      ],
+      "evaluation_logic": {
+        "operator": "equals",
+        "expected": true
+      },
+      "framework_mappings": [
+        {
+          "framework": "Maester",
+          "control": "MT.1214"
+        }
+      ],
+      "remediation": {
+        "summary": "Require System Integrity Protection in macOS compliance policies."
+      },
+      "verification": {
+        "method": "Re-run the exact mapped upstream tests and confirm PASS."
+      }
+    },
+    {
+      "control_id": "CO-M365-INT-004",
+      "domain": "Endpoint & Intune",
+      "workload": "intune",
+      "title": "macOS compliance evaluates Defender machine risk",
+      "severity": "MEDIUM",
+      "applicability": {
+        "service": "intune"
+      },
+      "minimum_evidence_confidence": 90,
+      "evidence_requirements": [
+        {
+          "source": "Exact Maester/ORCA mapping",
+          "workload": "intune"
+        }
+      ],
+      "evaluation_logic": {
+        "operator": "equals",
+        "expected": true
+      },
+      "framework_mappings": [
+        {
+          "framework": "Maester",
+          "control": "MT.1216"
+        }
+      ],
+      "remediation": {
+        "summary": "Require an approved Defender machine-risk threshold in macOS compliance."
+      },
+      "verification": {
+        "method": "Re-run the exact mapped upstream tests and confirm PASS."
+      }
+    },
+    {
+      "control_id": "CO-M365-PUR-001",
+      "domain": "Purview & Information Protection",
+      "workload": "purview",
+      "title": "Unified audit logging is enabled",
+      "severity": "HIGH",
+      "applicability": {
+        "service": "purview"
+      },
+      "minimum_evidence_confidence": 90,
+      "evidence_requirements": [
+        {
+          "source": "Exact Maester/ORCA mapping",
+          "workload": "purview"
+        }
+      ],
+      "evaluation_logic": {
+        "operator": "equals",
+        "expected": true
+      },
+      "framework_mappings": [
+        {
+          "framework": "Maester",
+          "control": "MT.1172"
+        }
+      ],
+      "remediation": {
+        "summary": "Enable unified audit log ingestion."
+      },
+      "verification": {
+        "method": "Re-run the exact mapped upstream tests and confirm PASS."
+      }
+    },
+    {
+      "control_id": "CO-M365-PUR-002",
+      "domain": "Purview & Information Protection",
+      "workload": "purview",
+      "title": "DLP protects the Microsoft 365 Copilot location",
+      "severity": "HIGH",
+      "applicability": {
+        "service": "purview"
+      },
+      "minimum_evidence_confidence": 90,
+      "evidence_requirements": [
+        {
+          "source": "Exact Maester/ORCA mapping",
+          "workload": "purview"
+        }
+      ],
+      "evaluation_logic": {
+        "operator": "equals",
+        "expected": true
+      },
+      "framework_mappings": [
+        {
+          "framework": "Maester",
+          "control": "MT.1175"
+        }
+      ],
+      "remediation": {
+        "summary": "Configure a DLP policy for the Microsoft 365 Copilot location."
+      },
+      "verification": {
+        "method": "Re-run the exact mapped upstream tests and confirm PASS."
+      }
+    },
+    {
+      "control_id": "CO-M365-PUR-003",
+      "domain": "Purview & Information Protection",
+      "workload": "purview",
+      "title": "Sensitivity labels are published for Copilot-accessible files",
+      "severity": "MEDIUM",
+      "applicability": {
+        "service": "purview"
+      },
+      "minimum_evidence_confidence": 90,
+      "evidence_requirements": [
+        {
+          "source": "Exact Maester/ORCA mapping",
+          "workload": "purview"
+        }
+      ],
+      "evaluation_logic": {
+        "operator": "equals",
+        "expected": true
+      },
+      "framework_mappings": [
+        {
+          "framework": "Maester",
+          "control": "MT.1173"
+        }
+      ],
+      "remediation": {
+        "summary": "Publish appropriate sensitivity labels for files accessible to Copilot."
+      },
+      "verification": {
+        "method": "Re-run the exact mapped upstream tests and confirm PASS."
+      }
+    },
+    {
+      "control_id": "CO-M365-PUR-004",
+      "domain": "Purview & Information Protection",
+      "workload": "purview",
+      "title": "Retention policy covers the Microsoft Copilot location",
+      "severity": "MEDIUM",
+      "applicability": {
+        "service": "purview"
+      },
+      "minimum_evidence_confidence": 90,
+      "evidence_requirements": [
+        {
+          "source": "Exact Maester/ORCA mapping",
+          "workload": "purview"
+        }
+      ],
+      "evaluation_logic": {
+        "operator": "equals",
+        "expected": true
+      },
+      "framework_mappings": [
+        {
+          "framework": "Maester",
+          "control": "MT.1176"
+        }
+      ],
+      "remediation": {
+        "summary": "Configure a retention policy for the Microsoft Copilot location."
+      },
+      "verification": {
+        "method": "Re-run the exact mapped upstream tests and confirm PASS."
+      }
+    }
+  ]
+}

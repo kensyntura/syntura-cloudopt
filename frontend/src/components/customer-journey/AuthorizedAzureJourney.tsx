@@ -1,4 +1,5 @@
 import CloudOptOnboardingStatus from './CloudOptOnboardingStatus';
+import CloudOptPendingCustomerRegistration from './CloudOptPendingCustomerRegistration';
 import React, { useCallback, useState } from 'react';
 import CloudOptAuth, { type AuthorizedEnvironment } from '../azure/CloudOptAuth';
 import CloudOptExecutionControls from '../azure/CloudOptExecutionControls';
@@ -21,6 +22,7 @@ export default function AuthorizedAzureJourney({ openAzure }: { openAzure: () =>
     <h2>Azure customer journey</h2>
     <p>Choose an authorized customer and subscription, validate an assessment plan, then execute and review a scoped run.</p>
     <CloudOptAuth onEnvironment={onEnvironment} />
+    <CloudOptPendingCustomerRegistration />
     {!selected ? <p role="status">Select an authorized Azure environment. No customer evidence is loaded without authorization.</p> : <>
       <h3>Authorized assessment scope</h3>
       <p>Customer: {selected.customer} | Tenant: {selected.tenant} | Subscription: {selected.subscription}</p>

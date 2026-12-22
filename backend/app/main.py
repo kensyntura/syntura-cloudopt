@@ -324,3 +324,5 @@ app.include_router(cloudopt_scoped_reporting_router)
 # CLOUDOPT_8314_CONTROLLED_ONBOARDING
 from app.cloudopt_execution.onboarding_api import router as cloudopt_onboarding_router
 app.include_router(cloudopt_onboarding_router)
+from app.cloudopt_execution.pending_registration_api import router as pending_registration_router
+app.include_router(pending_registration_router)

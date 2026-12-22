@@ -1,0 +1,211 @@
+{
+  "baseline_id": "cloudopt-azure-foundation-a",
+  "version": "0.6.1-D",
+  "provider": "azure",
+  "controls": [
+    {
+      "control_id": "CO-AZ-SEC-001",
+      "domain": "Security",
+      "workload": "defender",
+      "title": "No high-severity unhealthy Defender assessments remain unresolved",
+      "severity": "CRITICAL",
+      "minimum_evidence_confidence": 90,
+      "evaluation_logic": {
+        "operator": "count_equals",
+        "expected": 0
+      },
+      "framework_mappings": [
+        {
+          "framework": "Microsoft Cloud Security Benchmark",
+          "control": "Defender for Cloud recommendations"
+        }
+      ],
+      "remediation": {
+        "summary": "Validate applicability, then remediate high-severity Microsoft Defender for Cloud recommendations."
+      },
+      "verification": {
+        "method": "Re-run Defender collection and confirm no applicable high-severity unhealthy assessments."
+      }
+    },
+    {
+      "control_id": "CO-AZ-SEC-002",
+      "domain": "Security",
+      "workload": "defender",
+      "title": "No active Defender for Cloud security alerts",
+      "severity": "CRITICAL",
+      "minimum_evidence_confidence": 90,
+      "evaluation_logic": {
+        "operator": "count_equals",
+        "expected": 0
+      },
+      "remediation": {
+        "summary": "Investigate and contain active Defender for Cloud alerts."
+      },
+      "verification": {
+        "method": "Re-run Defender collection and confirm active alerts are zero."
+      }
+    },
+    {
+      "control_id": "CO-AZ-SEC-003",
+      "domain": "Security",
+      "workload": "inventory",
+      "title": "Public network exposure is minimized",
+      "severity": "HIGH",
+      "minimum_evidence_confidence": 90,
+      "evaluation_logic": {
+        "operator": "count_equals",
+        "expected": 0
+      },
+      "remediation": {
+        "summary": "Disable public network access where private connectivity is supported and required."
+      },
+      "verification": {
+        "method": "Re-run inventory and verify applicable resources no longer expose public network access."
+      }
+    },
+    {
+      "control_id": "CO-AZ-SEC-004",
+      "domain": "Security",
+      "workload": "inventory",
+      "title": "Azure web applications use managed identities",
+      "severity": "HIGH",
+      "minimum_evidence_confidence": 90,
+      "evaluation_logic": {
+        "operator": "count_equals",
+        "expected": 0
+      },
+      "remediation": {
+        "summary": "Enable system-assigned or user-assigned managed identity for applicable Azure Web Apps."
+      },
+      "verification": {
+        "method": "Re-run inventory and confirm all applicable web apps expose an identity object."
+      }
+    },
+    {
+      "control_id": "CO-AZ-GOV-001",
+      "domain": "Governance",
+      "workload": "policy",
+      "title": "Azure Policy has no applicable non-compliant states",
+      "severity": "HIGH",
+      "minimum_evidence_confidence": 90,
+      "evaluation_logic": {
+        "operator": "count_equals",
+        "expected": 0
+      },
+      "remediation": {
+        "summary": "Review non-compliant policy states, confirm applicability, and remediate or formally exempt with justification."
+      },
+      "verification": {
+        "method": "Re-run Azure Policy collection and confirm remaining states are compliant or approved exemptions."
+      }
+    },
+    {
+      "control_id": "CO-AZ-GOV-002",
+      "domain": "Governance",
+      "workload": "policy",
+      "title": "Policy exemptions are explicitly governed",
+      "severity": "MEDIUM",
+      "minimum_evidence_confidence": 90,
+      "evaluation_logic": {
+        "operator": "count_equals",
+        "expected": 0
+      },
+      "remediation": {
+        "summary": "Review each policy exemption for owner, justification, expiry and compensating controls."
+      },
+      "verification": {
+        "method": "Re-run policy collection and verify only approved time-bound exemptions remain."
+      }
+    },
+    {
+      "control_id": "CO-AZ-GOV-003",
+      "domain": "Governance",
+      "workload": "inventory",
+      "title": "Azure resources carry governance tags",
+      "severity": "MEDIUM",
+      "minimum_evidence_confidence": 90,
+      "evaluation_logic": {
+        "operator": "count_equals",
+        "expected": 0
+      },
+      "remediation": {
+        "summary": "Apply the CloudOpt-required ownership, environment and cost-allocation tags."
+      },
+      "verification": {
+        "method": "Re-run inventory and confirm no applicable resource has an empty tag set."
+      }
+    },
+    {
+      "control_id": "CO-AZ-REL-001",
+      "domain": "Reliability",
+      "workload": "advisor",
+      "title": "No active high-availability Advisor recommendations",
+      "severity": "HIGH",
+      "minimum_evidence_confidence": 90,
+      "evaluation_logic": {
+        "operator": "count_equals",
+        "expected": 0
+      },
+      "remediation": {
+        "summary": "Validate and implement applicable Azure Advisor high-availability recommendations."
+      },
+      "verification": {
+        "method": "Re-run Advisor collection and confirm active high-availability recommendations are resolved or formally accepted."
+      }
+    },
+    {
+      "control_id": "CO-AZ-DP-001",
+      "domain": "Data Protection",
+      "workload": "inventory",
+      "title": "Applicable Azure SQL databases are zone redundant",
+      "severity": "HIGH",
+      "minimum_evidence_confidence": 90,
+      "evaluation_logic": {
+        "operator": "count_equals",
+        "expected": 0
+      },
+      "remediation": {
+        "summary": "Enable zone redundancy where supported and justified by workload resilience requirements."
+      },
+      "verification": {
+        "method": "Re-run inventory and verify zoneRedundant is true for applicable user databases."
+      }
+    },
+    {
+      "control_id": "CO-AZ-OPS-001",
+      "domain": "Operational Excellence",
+      "workload": "inventory",
+      "title": "Central monitoring capability is deployed",
+      "severity": "MEDIUM",
+      "minimum_evidence_confidence": 90,
+      "evaluation_logic": {
+        "operator": "count_gte",
+        "expected": 1
+      },
+      "remediation": {
+        "summary": "Deploy and connect Application Insights or Log Analytics for workload monitoring."
+      },
+      "verification": {
+        "method": "Re-run inventory and confirm at least one monitoring resource exists in scope."
+      }
+    },
+    {
+      "control_id": "CO-AZ-COST-001",
+      "domain": "Cost Optimization",
+      "workload": "advisor",
+      "title": "No active Azure Advisor cost recommendations",
+      "severity": "MEDIUM",
+      "minimum_evidence_confidence": 90,
+      "evaluation_logic": {
+        "operator": "count_equals",
+        "expected": 0
+      },
+      "remediation": {
+        "summary": "Validate active cost recommendations before claiming or implementing savings."
+      },
+      "verification": {
+        "method": "Re-run Advisor collection and verify active cost recommendations are resolved or accepted."
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "integration": {
+    "m365_identity": {
+      "state": "LIVE",
+      "last_collected": "2026-11-21T09:49:27.076293+00:00",
+      "snapshot_id": "f9b81c76-e461-4ff4-98c2-8339cbae2b17",
+      "confidence": 100,
+      "tenant": {
+        "id": "2b79aaa6-b137-4526-b9c5-e99eb4802101",
+        "displayName": "SynturaKe Experience center"
+      },
+      "evidence_gaps": []
+    }
+  },
+  "m365_identity": {
+    "users": 34,
+    "guests": 8,
+    "groups": 30,
+    "role_assignments": 42,
+    "applications": 17,
+    "conditional_access_policies": 6
+  }
+}
